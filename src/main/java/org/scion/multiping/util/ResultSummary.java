@@ -56,6 +56,8 @@ public class ResultSummary {
   private int totalMaxPathsN = 0;
   private long totalMaxPathsIsdAs = 0;
 
+  private double maxPPS = 0;
+
   public void incIsdAsTried(long isdAs) {
     nIsdAsTried++;
     uniqueASes.add(ScionUtil.extractAs(isdAs));
@@ -198,6 +200,9 @@ public class ResultSummary {
       println(" timeout    =\t " + ICMP.nIcmpTimeout);
       println(" error      =\t " + ICMP.nIcmpError);
     }
+    if (maxPPS >= 0) {
+      println("Max PPS     =\t " + round(maxPPS, 2));
+    }
   }
 
   private double avg(Predicate<Result> filter, ToDoubleFunction<Result> mapper) {
@@ -241,5 +246,12 @@ public class ResultSummary {
         totalMaxPingIsdAs = isdAs;
       }
     }
+  }
+
+  /**
+   * @param pps Packet per second.
+   */
+  public void checkMaxPPS(double pps) {
+    maxPPS = Math.max(maxPPS, pps);
   }
 }

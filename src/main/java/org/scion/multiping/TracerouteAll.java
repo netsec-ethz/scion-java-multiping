@@ -44,8 +44,6 @@ public class TracerouteAll {
   private static final int REPEAT = 3;
   private static final Config config = new Config();
 
-  private static double maxPPS = 0;
-
   static int localPort = 30041;
   private static boolean startShim = false;
 
@@ -85,8 +83,7 @@ public class TracerouteAll {
     tracerouteAll.run();
     tracerouteAll.summary.prettyPrint(config, REPEAT, tracerouteAll.nLocal.get());
     long t2 = System.currentTimeMillis();
-    println("Max PPS:    " + maxPPS);
-    println("Total time: " + round((t2 - t1) / 1000.0, 2) + "s");
+    println("Total time: \t " + round((t2 - t1) / 1000.0, 2) + "s");
 
     if (RUN_TIMEOUT_ANALYZER) {
       println();
@@ -247,7 +244,7 @@ public class TracerouteAll {
       }
       long t1 = System.nanoTime();
       double t = Math.max(1, t1 - t0) / 1_000_000_000.; // Avoid div by 0
-      maxPPS = Math.max(maxPPS, paths.size() / t);
+      summary.checkMaxPPS(paths.size() / t);
 
       // Wait for all messages to be received, BEFORE closing the "sender".
       handler.await();

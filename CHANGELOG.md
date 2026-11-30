@@ -9,14 +9,21 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 -- Nothing yet
 
-- Added probing interval and timeout analyzer. Upgraded to JPAN 0.8.0.
-  [#36](https://github.com/netsec-ethz/scion-java-multiping/pull/36)
+### Fixed
+
+- Fix output formatting of PPS.
+  [#43](https://github.com/netsec-ethz/scion-java-multiping/pull/43)
+
+### Changed
+
 - Upgraded to JPAN 0.8.1, moved to new JPAN API.
   [#38](https://github.com/netsec-ethz/scion-java-multiping/pull/38)
 - Migrated testing to new MockService. Removed ScionProvider.
   [#42](https://github.com/netsec-ethz/scion-java-multiping/pull/42)
 
 ### Added
+- Added probing interval and timeout analyzer. Upgraded to JPAN 0.8.0.
+  [#36](https://github.com/netsec-ethz/scion-java-multiping/pull/36)
 - Separate traceroute-all command.
   [#39](https://github.com/netsec-ethz/scion-java-multiping/pull/39)
 - Improved traceroute-all command.
