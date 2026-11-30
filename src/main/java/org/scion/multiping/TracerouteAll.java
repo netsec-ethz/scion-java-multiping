@@ -83,7 +83,6 @@ public class TracerouteAll {
     tracerouteAll.run();
     tracerouteAll.summary.prettyPrint(config, REPEAT, tracerouteAll.nLocal.get());
     long t2 = System.currentTimeMillis();
-    println("Max PPS      =\t " + round(tracerouteAll.summary.getMaxPPS(), 2));
     println("Total time: \t " + round((t2 - t1) / 1000.0, 2) + "s");
 
     if (RUN_TIMEOUT_ANALYZER) {

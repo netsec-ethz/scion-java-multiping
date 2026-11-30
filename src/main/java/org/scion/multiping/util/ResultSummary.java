@@ -200,6 +200,9 @@ public class ResultSummary {
       println(" timeout    =\t " + ICMP.nIcmpTimeout);
       println(" error      =\t " + ICMP.nIcmpError);
     }
+    if (maxPPS >= 0) {
+      println("Max PPS     =\t " + round(maxPPS, 2));
+    }
   }
 
   private double avg(Predicate<Result> filter, ToDoubleFunction<Result> mapper) {
@@ -250,9 +253,5 @@ public class ResultSummary {
    */
   public void checkMaxPPS(double pps) {
     maxPPS = Math.max(maxPPS, pps);
-  }
-
-  public double getMaxPPS() {
-    return maxPPS;
   }
 }
